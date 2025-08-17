@@ -1,0 +1,482 @@
+# Create a small static website for the legend of Sanguis
+
+import os
+
+base = "/mnt/data/sanguis_legend_site"
+os.makedirs(base, exist_ok=True)
+
+index_html = r"""<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La Leyenda de Sanguis — Archivo Nocturno</title>
+  <meta name="description" content="Archivo digital sobre la leyenda de Sanguis: orígenes, crónicas, personajes y avistamientos.">
+  <meta property="og:title" content="La Leyenda de Sanguis — Archivo Nocturno">
+  <meta property="og:description" content="Explora el mito de Sanguis: su origen, las crónicas y los testigos.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og_placeholder.jpg">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preload" href="styles.css" as="style">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-dark">
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+      <span class="brand__logo" aria-hidden="true">🜃</span>
+      <span class="brand__text">Archivo Sanguis</span>
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <button class="nav__toggle" aria-expanded="false" aria-controls="menu">☰</button>
+      <ul class="nav__menu" id="menu">
+        <li><a href="#leyenda">La leyenda</a></li>
+        <li><a href="#cronologia">Cronología</a></li>
+        <li><a href="#personajes">Personajes</a></li>
+        <li><a href="#avistamientos">Avistamientos</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+      </ul>
+    </nav>
+    <button class="theme-switch" id="themeSwitch" aria-label="Cambiar tema">🌗</button>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO -->
+    <section class="hero" role="banner" aria-label="Portada">
+      <div class="hero__content container">
+        <h1>La Leyenda de <span class="accent">Sanguis</span></h1>
+        <p>Un archivo vivo con relatos, pruebas y rumores sobre la entidad atrapada entre nuestra historia y nuestras sombras.</p>
+        <a class="btn" href="#leyenda">Comenzar</a>
+      </div>
+      <div class="hero__bg" aria-hidden="true"></div>
+    </section>
+
+    <!-- LEYENDA -->
+    <section id="leyenda" class="section container">
+      <header class="section__header">
+        <h2>¿Quién (o qué) es Sanguis?</h2>
+        <p class="lead">Algunos dicen que murió. Otros juran que sigue vivo, atrapado. Nadie sabe dónde.</p>
+      </header>
+      <article class="grid two">
+        <div>
+          <p>Hace más de un siglo, en una noche de tormenta, una figura sin nombre recorrió un Tandil apenas iluminado por faroles. La llamaron <strong>Sanguis</strong> por el rastro de cuerpos exánimes que dejaba. No arrebataba la vida de un golpe: la <em>drenaba</em>, como si bebiera la voluntad misma.</p>
+          <p>Un círculo de monjes y curanderos llevó a cabo un ritual en la llamada <strong>Casa de Dios</strong>. El cuerpo fue destruido, pero su esencia quedó sellada, ardiendo como un carbón que jamás se apaga. La leyenda sostiene que quien rompa el sello cargará con la maldición.</p>
+          <blockquote>
+            “¿Muerto? ¿Vivo? Nadie lo sabe. Pero siempre vuelve.”
+          </blockquote>
+        </div>
+        <figure class="card card--image">
+          <img src="assets/placeholder_forest.jpg" alt="Bosque nocturno con niebla" />
+          <figcaption>Escena reconstruida del bosque donde algunos dicen que Sanguis fue visto por última vez.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <!-- CRONOLOGÍA -->
+    <section id="cronologia" class="section section--alt">
+      <div class="container">
+        <header class="section__header">
+          <h2>Cronología del mito</h2>
+          <p class="muted">Una línea de tiempo con los hitos más citados por investigadores y testigos.</p>
+        </header>
+
+        <ol class="timeline" aria-label="Cronología de eventos">
+          <li>
+            <time datetime="1894">1894</time>
+            <h3>El sellado en la Casa de Dios</h3>
+            <p>El ritual que destruyó el cuerpo y encadenó la esencia de Sanguis en un sótano con símbolos y cadenas bendecidas.</p>
+          </li>
+          <li>
+            <time datetime="1980-01">1980s</time>
+            <h3>Susurros en los archivos</h3>
+            <p>Reaparecen notas y recortes sobre “desvanecimientos” inexplicables y sombras rojas en noches de tormenta.</p>
+          </li>
+          <li>
+            <time datetime="2025-01">2025</time>
+            <h3>La fractura del sello</h3>
+            <p>Un investigador local, Bruno Serrano, habría violado sin querer el sello antiguo. La leyenda empieza de nuevo.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PERSONAJES -->
+    <section id="personajes" class="section container">
+      <header class="section__header">
+        <h2>Personajes y voces</h2>
+      </header>
+      <div class="cards grid three">
+        <article class="card">
+          <h3>Bruno Serrano</h3>
+          <p>Periodista de misterios. Busca la verdad detrás de la leyenda y lucha con la presencia que habita en su interior.</p>
+        </article>
+        <article class="card">
+          <h3>Gabriela Serrano</h3>
+          <p>Madre de Bruno. Siente que lo pierde, sin imaginar qué mira desde el otro lado de sus ojos.</p>
+        </article>
+        <article class="card">
+          <h3>Agustín Morales</h3>
+          <p>Amigo leal y pieza clave en las primeras crónicas. Su destino marca un punto de no retorno.</p>
+        </article>
+        <article class="card">
+          <h3>Clara Vázquez</h3>
+          <p>Editora. Publica, duda, y protege a Bruno del sensacionalismo… hasta donde puede.</p>
+        </article>
+        <article class="card">
+          <h3>El Círculo de la Sangre</h3>
+          <p>Secta que ansía liberar totalmente a Sanguis del cuerpo humano que lo contiene.</p>
+        </article>
+        <article class="card">
+          <h3>Testigos anónimos</h3>
+          <p>Voces del pueblo: susurros, pistas, contradicciones. La leyenda crece con cada relato.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- AVISTAMIENTOS -->
+    <section id="avistamientos" class="section section--alt">
+      <div class="container">
+        <header class="section__header">
+          <h2>Avistamientos &amp; archivos</h2>
+          <p class="muted">Reportes enviados por lectores e investigadores independientes.</p>
+        </header>
+
+        <div class="reports grid two">
+          <article class="report card">
+            <h3>“Luz roja en el bosque”</h3>
+            <p>Noche cerrada, niebla baja. Una figura alta entre los árboles y dos brasas encendidas. Al acercarnos, el aire pesaba.</p>
+            <button class="btn btn--ghost" data-modal="#modal1">Ver foto</button>
+          </article>
+          <article class="report card">
+            <h3>“Sombras en la Casa de Dios”</h3>
+            <p>Ruido de cadenas y un susurro que no salió de ninguna boca. La grabadora falló justo al registrar la voz.</p>
+            <button class="btn btn--ghost" data-modal="#modal2">Escuchar audio</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="preguntas" class="section container">
+      <header class="section__header">
+        <h2>Preguntas frecuentes</h2>
+      </header>
+
+      <div class="accordion">
+        <button class="accordion__item" aria-expanded="false">
+          ¿Sanguis está muerto o sigue vivo?
+          <span class="accordion__icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion__panel">
+          <p>La leyenda no es concluyente. Para algunos, murió con el ritual. Para otros, su esencia persiste, velada por sellos antiguos.</p>
+        </div>
+
+        <button class="accordion__item" aria-expanded="false">
+          ¿Dónde está atrapado?
+          <span class="accordion__icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion__panel">
+          <p>No existe consenso: se nombra la Casa de Dios, viejas fábricas y mausoleos sin nombre. Nada probado, todo susurros.</p>
+        </div>
+
+        <button class="accordion__item" aria-expanded="false">
+          ¿Quién fue el último en romper el sello?
+          <span class="accordion__icon" aria-hidden="true">+</span>
+        </button>
+        <div class="accordion__panel">
+          <p>Crónicas recientes apuntan a Bruno Serrano. El propio autor evita confirmarlo; sus artículos hablan por él.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta">
+      <div class="container">
+        <h2>¿Tenés un testimonio?</h2>
+        <p>Enviá tu reporte para que el archivo siga creciendo. Las voces hacen a la leyenda.</p>
+        <form class="form" onsubmit="event.preventDefault(); alert('¡Gracias! Tu reporte fue registrado (demo).');">
+          <label>
+            <span>Nombre o seudónimo</span>
+            <input type="text" required placeholder="Ej: Testigo del Bosque" />
+          </label>
+          <label>
+            <span>Tu historia</span>
+            <textarea rows="4" required placeholder="Contá lo que viste u oíste…"></textarea>
+          </label>
+          <button class="btn" type="submit">Enviar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <small>© Archivo Sanguis — Proyecto de ficción. Hecho con ♥ en Tandil.</small>
+      <a class="to-top" href="#inicio" aria-label="Volver arriba">▲</a>
+    </div>
+  </footer>
+
+  <!-- MODALES DEMO -->
+  <dialog class="modal" id="modal1" aria-label="Foto del bosque">
+    <img src="assets/placeholder_forest.jpg" alt="Fotografía borrosa del bosque nocturno" />
+    <form method="dialog">
+      <button class="btn">Cerrar</button>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="modal2" aria-label="Audio misterioso">
+    <p class="muted">[Audio no disponible en la demo. Grabación dañada.]</p>
+    <form method="dialog">
+      <button class="btn">Cerrar</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
+"""
+
+styles_css = r"""/* ========== Variables de tema ========== */
+:root {
+  --bg: #0d0f12;
+  --bg-alt: #12151a;
+  --text: #e6e8eb;
+  --muted: #aab2bd;
+  --accent: #de3b45;
+  --card: #151922;
+  --border: #232836;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+.theme-light {
+  --bg: #f7f8fb;
+  --bg-alt: #ffffff;
+  --text: #1d2229;
+  --muted: #4e5968;
+  --accent: #c81e2b;
+  --card: #ffffff;
+  --border: #e6e8ee;
+  --shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+/* ========== Reset y tipografía ========== */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+.container { width: min(1100px, 92%); margin: 0 auto; }
+
+/* ========== Header ========== */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  display: grid; grid-template-columns: auto 1fr auto;
+  align-items: center; gap: 1rem;
+  background: rgba(13,15,18, 0.7); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: .75rem 1rem;
+}
+.brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; letter-spacing: .2px; }
+.brand__logo { font-size: 1.25rem; color: var(--accent); }
+.brand__text { font-size: 1.05rem; }
+.nav__toggle { display: none; background: transparent; border: 1px solid var(--border); padding: .35rem .5rem; border-radius: .5rem; color: var(--text); }
+.nav__menu { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.nav__menu a { padding: .35rem .65rem; border-radius: .4rem; }
+.nav__menu a:hover { background: var(--card); }
+.theme-switch { background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: .5rem; padding: .4rem .55rem; }
+
+@media (max-width: 760px) {
+  .nav__toggle { display: inline-block; }
+  .nav__menu { position: absolute; right: .75rem; top: 56px; background: var(--bg-alt); border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: .75rem; padding: .5rem; flex-direction: column; gap: .25rem; display: none; }
+  .nav__menu.show { display: flex; }
+}
+
+/* ========== Hero ========== */
+.hero {
+  position: relative;
+  min-height: 68vh;
+  display: grid; place-items: center;
+  overflow: clip;
+}
+.hero__content { text-align: center; padding: 4rem 0; }
+.hero h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); margin: 0 0 .5rem; }
+.hero p { color: var(--muted); margin: 0 0 1.25rem; }
+.accent { color: var(--accent); text-shadow: 0 0 22px rgba(200,30,43,.25); }
+.btn {
+  background: var(--accent); color: #fff; border: 0; border-radius: .65rem;
+  padding: .75rem 1rem; cursor: pointer; font-weight: 600;
+  box-shadow: 0 8px 18px rgba(200,30,43,.35);
+}
+.btn--ghost {
+  background: transparent; color: var(--text); border: 1px solid var(--border);
+  padding: .6rem .85rem; border-radius: .6rem;
+}
+.hero__bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(1200px 400px at 50% 80%, rgba(222,59,69,.18), transparent 60%),
+              radial-gradient(1000px 800px at 10% 10%, rgba(222,59,69,.08), transparent 60%),
+              radial-gradient(900px 700px at 90% 20%, rgba(222,59,69,.12), transparent 55%);
+  opacity: .8;
+}
+
+/* ========== Secciones ========== */
+.section { padding: 4rem 0; }
+.section--alt { background: var(--bg-alt); }
+.section__header { margin-bottom: 1.2rem; }
+.lead { color: var(--muted); }
+.muted { color: var(--muted); }
+
+.grid { display: grid; gap: 1.25rem; }
+.grid.two { grid-template-columns: 1.2fr .8fr; }
+.grid.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) {
+  .grid.two, .grid.three { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+.card--image { padding: 0; overflow: hidden; }
+.card--image img { aspect-ratio: 16/10; width: 100%; object-fit: cover; }
+.card--image figcaption { padding: .75rem 1rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+/* ========== Timeline ========== */
+.timeline {
+  list-style: none; padding: 0; margin: 0;
+  border-left: 2px solid var(--border);
+}
+.timeline > li {
+  position: relative; padding: 0 0 1.5rem 1.25rem;
+}
+.timeline > li::before {
+  content: ""; position: absolute; left: -7px; top: .25rem;
+  width: 10px; height: 10px; background: var(--accent); border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(200,30,43,.18);
+}
+.timeline time { display: inline-block; min-width: 70px; color: var(--muted); font-weight: 700; }
+.timeline h3 { margin: .15rem 0 .25rem; }
+
+/* ========== Accordion ========== */
+.accordion__item {
+  width: 100%; text-align: left; background: var(--card);
+  border: 1px solid var(--border); border-radius: .6rem; padding: .9rem 1rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: .5rem 0;
+}
+.accordion__panel {
+  display: none; padding: .5rem 1rem 1rem; color: var(--muted);
+}
+.accordion__item[aria-expanded="true"] + .accordion__panel { display: block; }
+.accordion__icon { opacity: .6; }
+
+/* ========== Formularios / CTA ========== */
+.form { display: grid; gap: .8rem; max-width: 640px; margin-top: 1rem; }
+label { display: grid; gap: .4rem; font-weight: 600; }
+input, textarea {
+  background: var(--bg-alt); color: var(--text);
+  border: 1px solid var(--border); border-radius: .6rem; padding: .7rem .8rem;
+}
+input::placeholder, textarea::placeholder { color: var(--muted); }
+
+/* ========== Footer ========== */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0;
+  background: var(--bg-alt);
+}
+.footer__grid { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.to-top { border: 1px solid var(--border); padding: .35rem .55rem; border-radius: .5rem; }
+
+/* ========== Utilidades ========== */
+.hidden { display: none !important; }
+"""
+
+script_js = r"""// Navegación responsive
+const navToggle = document.querySelector('.nav__toggle');
+const navMenu = document.querySelector('.nav__menu');
+if (navToggle) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = navMenu.classList.toggle('show');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+}
+
+// Cambio de tema
+const switchBtn = document.getElementById('themeSwitch');
+const body = document.body;
+const saved = localStorage.getItem('theme');
+if (saved) body.className = saved;
+
+switchBtn?.addEventListener('click', () => {
+  const next = body.classList.contains('theme-light') ? 'theme-dark' : 'theme-light';
+  body.className = next;
+  localStorage.setItem('theme', next);
+});
+
+// Acordeón accesible
+document.querySelectorAll('.accordion .accordion__item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!expanded));
+  });
+});
+
+// Modales
+document.querySelectorAll('[data-modal]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.getAttribute('data-modal');
+    const dlg = document.querySelector(id);
+    if (dlg && typeof dlg.showModal === 'function') {
+      dlg.showModal();
+    }
+  });
+});
+"""
+
+# Write files
+with open(os.path.join(base, "index.html"), "w", encoding="utf-8") as f:
+    f.write(index_html)
+
+with open(os.path.join(base, "styles.css"), "w", encoding="utf-8") as f:
+    f.write(styles_css)
+
+with open(os.path.join(base, "script.js"), "w", encoding="utf-8") as f:
+    f.write(script_js)
+
+# Create minimal assets
+assets_dir = os.path.join(base, "assets")
+os.makedirs(assets_dir, exist_ok=True)
+
+# Generate placeholder binary files
+from PIL import Image, ImageDraw, ImageFont
+
+def placeholder(path, text, size=(1200, 630), bg=(20, 24, 30), fg=(222, 59, 69)):
+    img = Image.new("RGB", size, bg)
+    d = ImageDraw.Draw(img)
+    try:
+        font = ImageFont.truetype("DejaVuSans.ttf", 48)
+    except:
+        font = ImageFont.load_default()
+    w, h = d.textsize(text, font=font)
+    d.text(((size[0]-w)//2, (size[1]-h)//2), text, fill=fg, font=font)
+    img.save(path, "JPEG")
+
+placeholder(os.path.join(assets_dir, "og_placeholder.jpg"), "Archivo Sanguis — OG")
+placeholder(os.path.join(assets_dir, "placeholder_forest.jpg"), "Bosque Nocturno", size=(1600, 900))
+# simple favicon as png
+fav = Image.new("RGBA", (64,64), (20,24,30,255))
+d = ImageDraw.Draw(fav)
+d.ellipse((8,8,56,56), outline=(222,59,69,255), width=4)
+fav.save(os.path.join(assets_dir, "favicon.png"), "PNG")
+
+base
